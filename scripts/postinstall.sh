@@ -258,7 +258,7 @@ gtk-color-scheme = "bg_color:#{background.strip}\nfg_color:#{foreground.strip}\n
 EOF
 
         # Generate initial theme from default wallpaper
-        local default_wallpaper="/etc/configs/wallpapers/default.jpg"
+        local default_wallpaper="/etc/configs/wallpapers/default.png"
         if [[ -f "$default_wallpaper" ]]; then
             print_info "Generating initial Pywal theme..."
             wal -i "$default_wallpaper" -n -q

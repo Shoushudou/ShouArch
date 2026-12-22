@@ -86,9 +86,9 @@ setup_easy_effects() {
         print_status "Setting up EasyEffects..."
         
         # Import ShouArch audio profile
-        if [[ -f "/etc/configs/audio/shouarch-easyeffects.json" ]]; then
+        if [[ -f "/etc/configs/easyeffects/shouarch-lofi.json" ]]; then
             mkdir -p ~/.config/easyeffects/output/
-            cp /etc/configs/audio/shouarch-easyeffects.json ~/.config/easyeffects/output/
+            cp /etc/configs/easyeffects/shouarch-lofi.json ~/.config/easyeffects/output/
             print_info "EasyEffects profile imported"
         fi
         

@@ -77,8 +77,14 @@ set_wallpaper() {
     
     echo "🎨 Setting wallpaper: $wallpaper"
     
-    # Set wallpaper with swww
-    if command -v swww &> /dev/null; then
+    # Set wallpaper with awww (or legacy swww)
+    if command -v awww &> /dev/null; then
+        awww img "$wallpaper_path" \
+            --transition-type grow \
+            --transition-pos 0.98,0.97 \
+            --transition-step 255 \
+            --transition-fps 60
+    elif command -v swww &> /dev/null; then
         swww img "$wallpaper_path" \
             --transition-type grow \
             --transition-pos 0.98,0.97 \
@@ -86,13 +92,15 @@ set_wallpaper() {
             --transition-fps 60
     else
         # Fallback to feh
-        echo "⚠️  SWWW not found, using feh fallback"
+        echo "⚠️  awww/swww not found, using feh fallback"
         feh --bg-scale "$wallpaper_path"
     fi
     
     # Generate Pywal colors
-    echo "🎨 Generating Pywal colorscheme..."
-    wal -i "$wallpaper_path" -n
+    if command -v wal &> /dev/null; then
+        echo "🎨 Generating Pywal colorscheme..."
+        wal -i "$wallpaper_path" -n
+    fi
     
     # Apply colors to Hyprland
     if command -v hyprctl &> /dev/null; then
@@ -129,7 +137,7 @@ case "${1:-}" in
     *)
         if [[ "$1" =~ ^[1-6]$ ]]; then
             # Convert number to wallpaper filename
-            local index=$((10#$1 - 1))
+            index=$((10#$1 - 1))
             if [[ $index -ge 0 && $index -lt ${#WALLPAPERS[@]} ]]; then
                 set_wallpaper "${WALLPAPERS[$index]}"
             else

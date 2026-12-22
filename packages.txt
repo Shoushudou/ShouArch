@@ -5,6 +5,8 @@ linux
 linux-firmware
 grub
 efibootmgr
+mkinitcpio-archiso
+openssh
 
 # Networking
 networkmanager
@@ -15,9 +17,9 @@ wpa_supplicant
 # Hyprland Ecosystem
 hyprland
 waybar
-rofi-wayland
+rofi
 dunst
-swww
+awww
 
 # Terminal & Shell
 kitty
@@ -35,7 +37,11 @@ gcc
 make
 cmake
 neovim
-vscode
+code
+docker
+docker-compose
+jdk-openjdk
+lazygit
 
 # Utilities
 btop
@@ -57,26 +63,25 @@ pipewire-pulse
 pipewire-alsa
 wireplumber
 pavucontrol
+easyeffects
+lsp-plugins
 
 # Media
 mpv
 imv
 feh
-spicetify-cli
 
 # Theming
-pywal
 gtk3
 gtk4
 qt5ct
 qt6ct
 papirus-icon-theme
-bibata-cursors
 
 # Fonts
 ttf-firacode-nerd
 ttf-jetbrains-mono-nerd
-ttf-font-awesome
+otf-font-awesome
 noto-fonts
 noto-fonts-emoji
 
@@ -93,51 +98,34 @@ vulkan-icd-loader
 lib32-vulkan-icd-loader
 cpupower
 nvidia-utils
-rocm-smi
-
-# Audio Enhancement
-easyeffects
-lsp-plugins
+rocm-smi-lib
 
 # Security
 firejail
 apparmor
 ufw
 
-# Development
-docker
-docker-compose
-python-pip
-nodejs
-npm
-rustup
-jdk-openjdk
-go
-lazygit
-
 # System monitoring & controls
 brightnessctl
 gammastep
 wlsunset
 redshift
-dunst
 libnotify
-
-# Hyprland plugins
-hyprbars-git
-hy3-git
-hyprwinwrap-git
+playerctl
+pamixer
 
 # App launchers & utilities
-rofi
 rofi-calc
 rofi-emoji
 dmenu
-curl
-gammastep
-redshift
-wlsunset
-playerctl
-pamixer
-brightnessctl
-rofi
+
+# Optional / AUR packages (not in official Arch repos; install post-boot with an AUR helper)
+# spicetify-cli
+# pywal
+# bibata-cursors
+# hyprbars-git
+# hy3-git
+# hyprwinwrap-git
+#
+# Conflicting alternative to `rust` (keep only one):
+# rustup

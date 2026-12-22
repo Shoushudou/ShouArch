@@ -80,12 +80,12 @@ setup_pywal() {
     print_status "Setting up Pywal..."
     
     # Set initial wallpaper
-    if [[ -f "/etc/configs/wallpapers/default.png" ]]; then
+    if command -v wal &> /dev/null && [[ -f "/etc/configs/wallpapers/default.png" ]]; then
         wal -i "/etc/configs/wallpapers/default.png" -n
+        echo "cat ~/.cache/wal/sequences" >> ~/.bashrc
+    else
+        print_info "Pywal not found, skipping..."
     fi
-    
-    # Add to shell profile
-    echo "cat ~/.cache/wal/sequences" >> ~/.bashrc
 }
 
 # Main setup function
@@ -101,7 +101,7 @@ main_setup() {
 }
 
 # Check if running in live environment
-if grep -q "boot=live" /proc/cmdline; then
+if grep -qE "boot=live|archisobasedir=" /proc/cmdline; then
     main_setup
 else
     echo "This script should only run in live environment"
