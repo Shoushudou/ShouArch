@@ -1,0 +1,101 @@
+# ShouArch Mobile (Arch Linux ARM / aarch64) Package List
+# Target: Xiaomi Poco F6 (xiaomi-peridot, SM8635, 12GB RAM / 512GB UFS 4.0)
+# Excludes x86_64-only packages (grub, efibootmgr, linux, linux-firmware, nvidia-utils, lib32-*, rocm-smi-lib, mkinitcpio-archiso)
+
+# System & Networking
+networkmanager
+openssh
+sudo
+zram-generator
+wpa_supplicant
+bash-completion
+
+# Wayland / Hyprland Mobile Stack
+hyprland
+waybar
+rofi
+dunst
+awww
+mesa
+vulkan-freedreno
+xorg-xwayland
+wayvnc
+tigervnc
+
+# Terminal & Shell
+kitty
+fish
+
+# Development Tools
+python
+python-pip
+nodejs
+npm
+go
+rust
+gcc
+make
+cmake
+neovim
+docker
+docker-compose
+lazygit
+
+# Utilities
+btop
+htop
+ranger
+thunar
+git
+curl
+wget
+jq
+unzip
+zip
+nano
+vim
+
+# Audio
+pipewire
+pipewire-pulse
+pipewire-alsa
+wireplumber
+pavucontrol
+
+# Media
+mpv
+imv
+feh
+
+# Theming & UI
+gtk3
+gtk4
+qt5ct
+qt6ct
+papirus-icon-theme
+polkit-gnome
+xdg-user-dirs
+xdg-utils
+
+# Fonts
+ttf-firacode-nerd
+ttf-jetbrains-mono-nerd
+otf-font-awesome
+noto-fonts
+noto-fonts-emoji
+
+# Mobile / Controls / Security
+brightnessctl
+pamixer
+playerctl
+libnotify
+ufw
+
+# Optional / AUR / Device-specific (install post-boot if needed):
+# wvkbd (on-screen Wayland keyboard)
+# spicetify-cli
+# pywal
+# bibata-cursors
+# hyprbars-git
+# hy3-git
+# hyprwinwrap-git
