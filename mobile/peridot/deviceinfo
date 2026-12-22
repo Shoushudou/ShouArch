@@ -1,0 +1,48 @@
+# ShouArch Mobile / postmarketOS-style deviceinfo for Xiaomi Poco F6 (peridot)
+# Status: EXPERIMENTAL / WIP (mainline Linux is currently marked NOT BOOTING on postmarketOS wiki)
+
+deviceinfo_format_version="0"
+deviceinfo_name="Xiaomi POCO F6 / Redmi Turbo 3"
+deviceinfo_manufacturer="Xiaomi"
+deviceinfo_codename="xiaomi-peridot"
+deviceinfo_year="2024"
+deviceinfo_arch="aarch64"
+
+# Model variants
+# 24069PC21G = Global (Indonesia/International)
+# 24069PC21I = India
+# 24069PC21C = China (Redmi Turbo 3)
+
+# SoC / Platform
+deviceinfo_soc="Qualcomm Snapdragon 8s Gen 3 (SM8635 / palawan / cliffs)"
+deviceinfo_gpu="Adreno 735"
+deviceinfo_ram_gb="12"
+deviceinfo_storage_gb="512"
+
+# Display (6.67" CrystalRes Flow AMOLED, 120Hz, 446 PPI)
+deviceinfo_screen_width="1220"
+deviceinfo_screen_height="2712"
+deviceinfo_screen_refresh="120"
+deviceinfo_dpi="446"
+
+# Android Boot / Partition Layout (A/B, Dynamic Partitions)
+deviceinfo_flash_method="fastboot"
+deviceinfo_ab_partitions="true"
+deviceinfo_dynamic_partitions="true"
+deviceinfo_partition_boot_size="100663296"           # 96 MB
+deviceinfo_partition_init_boot_size="8388608"        # 8 MB
+deviceinfo_partition_vendor_boot_size="100663296"    # 96 MB
+deviceinfo_partition_dtbo_size="25165824"            # 24 MB
+deviceinfo_partition_recovery_size="104857600"       # 100 MB
+deviceinfo_partition_vbmeta_size="65536"             # 64 KB
+deviceinfo_partition_vbmeta_system_size="65536"      # 64 KB
+
+# Downstream Android 14 GKI kernel source reference
+deviceinfo_kernel_repo="https://github.com/MiCode/Xiaomi_Kernel_OpenSource"
+deviceinfo_kernel_branch="peridot-u-oss"
+deviceinfo_kernel_version="6.1"
+
+# USB networking (for bring-up / initramfs debugging)
+deviceinfo_usb_idVendor="18D1"
+deviceinfo_usb_idProduct="D001"
+deviceinfo_usb_serialnumber="ShouArch-peridot"
