@@ -1,0 +1,45 @@
+{
+  "layer": "top",
+  "position": "top",
+  "height": 32,
+  "spacing": 4,
+  "modules-left": ["hyprland/workspaces"],
+  "modules-center": ["clock"],
+  "modules-right": ["cpu", "memory", "custom/battery", "custom/status"],
+
+  "hyprland/workspaces": {
+    "disable-scroll": true,
+    "all-outputs": true,
+    "format": "{name}"
+  },
+
+  "clock": {
+    "format": "{:%H:%M}",
+    "tooltip-format": "{:%A, %d %B %Y}"
+  },
+
+  "cpu": {
+    "format": "CPU {usage}%",
+    "tooltip": false,
+    "interval": 3
+  },
+
+  "memory": {
+    "format": "RAM {percentage}%",
+    "interval": 3
+  },
+
+  "custom/battery": {
+    "exec": "shouarch-android-bridge.sh battery 2>/dev/null | sed 's/ (.*//'",
+    "format": "BAT {}",
+    "interval": 30,
+    "on-click": "kitty -e sh -c 'shouarch-android-bridge.sh status; read -r -p \"Press Enter...\"'"
+  },
+
+  "custom/status": {
+    "exec": "shouarch-mode.sh mode 2>/dev/null || echo mobile",
+    "format": "[{}]",
+    "interval": 60,
+    "on-click": "kitty -e system-dashboard.sh"
+  }
+}

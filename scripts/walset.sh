@@ -78,39 +78,40 @@ set_wallpaper() {
     echo "🎨 Setting wallpaper: $wallpaper"
     
     # Set wallpaper with awww (or legacy swww)
-    if command -v awww &> /dev/null; then
+    if command -v awww &> /dev/null && awww query >/dev/null 2>&1; then
         awww img "$wallpaper_path" \
             --transition-type grow \
             --transition-pos 0.98,0.97 \
             --transition-step 255 \
-            --transition-fps 60
-    elif command -v swww &> /dev/null; then
+            --transition-fps 60 || true
+    elif command -v swww &> /dev/null && swww query >/dev/null 2>&1; then
         swww img "$wallpaper_path" \
             --transition-type grow \
             --transition-pos 0.98,0.97 \
             --transition-step 255 \
-            --transition-fps 60
+            --transition-fps 60 || true
+    elif command -v feh &> /dev/null && [[ -n "${DISPLAY:-}" ]]; then
+        echo "⚠️  awww/swww daemon not ready, using feh fallback"
+        feh --bg-scale "$wallpaper_path" || true
     else
-        # Fallback to feh
-        echo "⚠️  awww/swww not found, using feh fallback"
-        feh --bg-scale "$wallpaper_path"
+        echo "⚠️  No wallpaper daemon/display ready yet, skipping image apply"
     fi
     
     # Generate Pywal colors
     if command -v wal &> /dev/null; then
         echo "🎨 Generating Pywal colorscheme..."
-        wal -i "$wallpaper_path" -n
+        wal -i "$wallpaper_path" -n || true
     fi
     
     # Apply colors to Hyprland
-    if command -v hyprctl &> /dev/null; then
+    if command -v hyprctl &> /dev/null && [[ -n "${HYPRLAND_INSTANCE_SIGNATURE:-}" ]]; then
         echo "🪟 Reloading Hyprland..."
-        hyprctl reload
+        hyprctl reload || true
     fi
     
     # Play sound if available
     if [[ -f "$SOUND_FILE" ]] && command -v paplay &> /dev/null; then
-        paplay "$SOUND_FILE" &
+        paplay "$SOUND_FILE" >/dev/null 2>&1 &
     fi
     
     # Update Spicetify if running

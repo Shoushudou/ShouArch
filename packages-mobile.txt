@@ -9,6 +9,10 @@ sudo
 zram-generator
 wpa_supplicant
 bash-completion
+dbus
+iproute2
+procps-ng
+socat
 
 # Wayland / Hyprland Mobile Stack
 hyprland
@@ -21,6 +25,10 @@ vulkan-freedreno
 xorg-xwayland
 wayvnc
 tigervnc
+grim
+slurp
+wl-clipboard
+wf-recorder
 
 # Terminal & Shell
 kitty
@@ -44,6 +52,7 @@ lazygit
 # Utilities
 btop
 htop
+fastfetch
 ranger
 thunar
 git

@@ -67,8 +67,8 @@ Outputs:
 
 ---
 
-## 5. Path A (Working Today After UBL + Root): Full ShouArch OS Chroot
-Runs ShouArch Mobile directly on your Poco F6's working Android kernel — full 12 GB RAM, 512 GB UFS 4.0, Wi-Fi, 5G, audio, GPU, battery, and 120 Hz screen with minimal brick risk.
+## 5. Path A (Working Today After UBL + Root): Hybrid ShouArch OS Chroot
+Runs the exact same `ShouArch-Mobile-1.0-peridot-aarch64.img` image directly on your Poco F6's working HyperOS kernel — full 12 GB RAM, 512 GB UFS 4.0, Wi-Fi, 5G, camera (including Blackmagic Camera on Android), GPS, and 120 Hz screen remain owned by Android while ShouArch auto-detects `chroot` mode (`shouarch-mode.sh`).
 
 1. Root HyperOS with **Magisk** or **KernelSU** (patch `init_boot.img` from your matching stock ROM and flash `init_boot`).
 2. Push the image and launcher script to the phone:
@@ -77,19 +77,49 @@ Runs ShouArch Mobile directly on your Poco F6's working Android kernel — full 
    adb push scripts/shouarch-mobile-boot.sh /data/local/shouarch-mobile-boot.sh
    adb shell su -c 'chmod +x /data/local/shouarch-mobile-boot.sh'
    ```
-3. Launch ShouArch Mobile:
+3. *(Optional, recommended in Termux on Android)* Start audio, Termux:X11, VirGL, or the Android hardware bridge using `scripts/shouarch-termux-helper.sh`:
+   ```bash
+   # Audio out to phone speakers/Bluetooth (PulseAudio TCP on 127.0.0.1:4713)
+   bash shouarch-termux-helper.sh audio
+
+   # Termux:X11 (:0) + PulseAudio
+   bash shouarch-termux-helper.sh x11
+
+   # Optional VirGL GPU server (pair with SHOU_VIRGL=1)
+   bash shouarch-termux-helper.sh virgl
+
+   # Optional root FIFO bridge (lets ShouArch trigger camera, volume, brightness, notifications)
+   bash shouarch-termux-helper.sh bridge
+   ```
+4. Launch ShouArch Mobile:
    ```bash
    # CLI shell as user `shou`
    adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh start'
 
-   # Headless Hyprland + VNC on 127.0.0.1:5900 (connect with a VNC viewer app on Android)
+   # Headless Hyprland + VNC on 127.0.0.1:5900
    adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh vnc'
 
-   # Clean unmount
+   # Termux:X11 mode (add SHOU_VIRGL=1 for optional VirGL accel)
+   adb shell su -c 'SHOU_VIRGL=1 sh /data/local/shouarch-mobile-boot.sh x11'
+
+   # Start/stop OpenSSH without systemd (port 2222)
+   adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh sshd'
+   adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh sshd-stop'
+
+   # Check mount/daemon/bridge status
+   adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh status'
+
+   # Clean stop & unmount
    adb shell su -c 'sh /data/local/shouarch-mobile-boot.sh stop'
    ```
+5. Inside ShouArch, check hybrid status or jump to Android photos/camera via:
+   ```bash
+   shouarch-android-bridge.sh status
+   shouarch-android-bridge.sh camera open        # or 'blackmagic' (with FIFO bridge)
+   shouarch-android-bridge.sh camera latest      # latest shot in /sdcard/DCIM/Camera
+   ```
 
-*(With Termux:X11 or a Bluetooth keyboard/USB-C hub, you can also run `Hyprland` using `/etc/configs/hyprland-mobile.conf` tuned for `1220×2712 @ 120Hz`.)*
+*(One single `.img` works for both Path A and Path B: when booted natively with `systemd` / Halium later, `shouarch-mode.sh` switches to `halium`/`native` automatically.)*
 
 ---
 

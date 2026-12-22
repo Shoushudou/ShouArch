@@ -252,20 +252,35 @@ EOF
 
         mkdir -p /home/shou/.config/hypr /home/shou/.config/waybar /home/shou/.config/rofi /home/shou/.ssh
         chmod 700 /home/shou/.ssh
+        mkdir -p /sdcard /run/sshd /run/shouarch-bridge /tmp/.X11-unix
+        chmod 1777 /tmp/.X11-unix
         [[ -f /etc/configs/.bashrc ]] && cp /etc/configs/.bashrc /home/shou/.bashrc
         if [[ -f /etc/configs/hyprland-mobile.conf ]]; then
             cp /etc/configs/hyprland-mobile.conf /home/shou/.config/hypr/hyprland.conf
         elif [[ -f /etc/configs/hyprland.conf ]]; then
             cp /etc/configs/hyprland.conf /home/shou/.config/hypr/hyprland.conf
         fi
-        [[ -d /etc/configs/waybar ]] && cp -r /etc/configs/waybar/. /home/shou/.config/waybar/
+        if [[ -d /etc/configs/waybar ]]; then
+            cp -r /etc/configs/waybar/. /home/shou/.config/waybar/
+            if [[ -f /etc/configs/waybar/config-mobile.jsonc ]]; then
+                cp /etc/configs/waybar/config-mobile.jsonc /home/shou/.config/waybar/config.jsonc
+            fi
+        fi
         [[ -d /etc/configs/rofi ]] && cp -r /etc/configs/rofi/. /home/shou/.config/rofi/
         chown -R shou:shou /home/shou
+
+        # Auto-detect hybrid runtime mode (Path A chroot vs Path B Halium/native) on login
+        cat > /etc/profile.d/shouarch-mobile.sh << 'PROFILE_EOF'
+if command -v shouarch-mode.sh >/dev/null 2>&1; then
+    eval \"\$(shouarch-mode.sh --env 2>/dev/null || true)\"
+fi
+PROFILE_EOF
+        chmod 644 /etc/profile.d/shouarch-mobile.sh
 
         locale-gen || true
         ln -sf /usr/share/zoneinfo/UTC /etc/localtime
 
-        # Enable services (takes effect under systemd / Halium / systemd-nspawn)
+        # Enable services (takes effect automatically under Path B systemd / Halium)
         systemctl enable NetworkManager sshd systemd-resolved 2>/dev/null || true
     "
 
