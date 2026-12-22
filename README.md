@@ -1,41 +1,19 @@
-# ShouArch Linux 🚀
+# shouarch
 
-A custom Arch Linux-based live distribution with Hyprland WM, featuring a dark aesthetic theme and **pre-loaded with epic features**!
+idk just arch with hyprland and some stuff i threw in. made it cuz i was bored
 
-## ✨ Pre-Installed Features
+too lazy to write a readme tbh just look at the files or run it
 
-- 🎮 **Gaming Mode** - One-click performance optimization
-- 🎵 **Audio Enhancement** - EasyEffects with Lo-Fi profiles  
-- 🎨 **Custom Rofi** - Dark aesthetic app launcher
-- 🔧 **System Dashboard** - Real-time monitoring (Super + A)
-- 🖼️ **Screenshot Suite** - Area/window/fullscreen capture
-- 🎥 **Screen Recording** - Built-in recorder
-- 🔒 **Security Hardening** - Firewall & sandboxing
-- 🐳 **Dev Environment** - Docker, Node, Python, Rust ready
-- 💾 **Auto Backup** - Config backup to GitHub
-- 🎨 **Theme Switcher** - Toggle between ShouDark/ShouLight
-
-## 🚀 Quick Start
-
-1. **Download ISO** from Releases
-2. **Write to USB**: `sudo dd if=ShouArch.iso of=/dev/sdX bs=4M status=progress`
-3. **Boot & Login**: User `shou`, Password `130910`
-4. **Enjoy!** All features work out-of-the-box
-
-## 🎯 Key Features Demo
-
-- `Super + A` - System Dashboard
-- `Super + W` - Random Wallpaper  
-- `Super + G` - Gaming Mode ON
-- `Super + R` - Rofi App Launcher
-- `Super + Print` - Screenshot
-- `Super + Shift + Print` - Screen Record
-
-## 🛠️ Build from Source
-
-```bash
-git clone https://github.com/ShouShudou/shouarch.git
-cd shouarch
+```
 sudo ./build.sh
+```
 
-#special mention for Jahseh and Shiloh and all of my bestfriend Abbas and Rafael |Love You All
+login is `shou` / `130910`
+
+if it breaks thats ur problem lol
+
+keys are like super + a, r, w, g, print, shift+print... u can figure it out in the config
+
+phone thing is in [mobile/peridot](mobile/peridot/README.md) if u care
+
+special mention for Jahseh and Shiloh and all of my bestfriend Abbas and Rafael | love you all
